@@ -48,3 +48,12 @@
            MOVE "G" TO V-PARENT(4:1)
            PERFORM VALIDATE-INPUT
            EXPECT V-TRACE TO BE "N"
+       TESTCASE "TC-SENTRY-011 malformed final and odd trace bytes"
+           MOVE "00-0123456789abcdef0123456789abcdef-000000000000000z-01"
+             TO V-PARENT
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "N"
+           MOVE "1" TO V-PARENT(52:1)
+           MOVE "Z" TO V-PARENT(51:1)
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "N"

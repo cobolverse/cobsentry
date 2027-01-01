@@ -30,7 +30,7 @@ class Result(NamedTuple):
     event: str = ''
 
 
-def run(commands, dsn=DSN, mode='', app=None, rc=0, args=(), **settings):
+def run(commands, dsn=DSN, mode='', app=None, rc=0, args=(), binary=None, **settings):
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(('SENTRY_', 'COBSENTRY_', 'CS_'))}
     if dsn is not None:
@@ -40,7 +40,7 @@ def run(commands, dsn=DSN, mode='', app=None, rc=0, args=(), **settings):
     env.update(settings)
     exe = app or ('faultdrive' if mode else 'sdkdrive')
     with tempfile.TemporaryDirectory() as cwd:
-        p = subprocess.run([ROOT / 'build' / exe, *args], cwd=cwd, env=env,
+        p = subprocess.run([binary or ROOT / 'build' / exe, *args], cwd=cwd, env=env,
                            input=''.join(commands), text=True, timeout=10,
                            capture_output=True)
         assert not list(Path(cwd).iterdir())

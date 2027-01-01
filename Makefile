@@ -129,3 +129,12 @@ build/faults.o: tests/integration/faults.c
 build/faultdrive: tests/integration/SDKDRIVE.cbl build/faults.o $(SDK)
 	$(COBC) -x $(FLAGS) -Q '-Wl,--wrap=CSPOST,--wrap=CSCLOCK,--wrap=getrandom' \
 	  -o $@ $^ -lcurl
+
+build/tlsdrive: tests/integration/SDKDRIVE.cbl tests/integration/trust.c $(SDK)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -c -o build/trust.o tests/integration/trust.c
+	$(COBC) -x $(FLAGS) -Q '-Wl,--wrap=curl_easy_init' -o $@ $< build/trust.o $(SDK) -lcurl
+
+.PHONY: transport
+transport: build build/tlsdrive build/sdkdrive build/faultdrive ## TLS and encoder boundary tests
+	python3 tests/integration/bounds.py
+	python3 tests/integration/tls.py

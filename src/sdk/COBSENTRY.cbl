@@ -173,6 +173,10 @@
            IF K = 8 AND IO-VALUE(H:P - H) NOT = "127.0.0.1"
                EXIT PARAGRAPH
            END-IF
+           IF IS-IP = 0 AND SEGMENTS <= 4
+               PERFORM CHECK-IP-ALIAS
+               IF IS-IP = 1 EXIT PARAGRAPH END-IF
+           END-IF
            IF IS-IP = 1
                IF SEGMENTS NOT = 4 EXIT PARAGRAPH END-IF
                MOVE H TO A I
@@ -229,6 +233,30 @@
              IO-VALUE(A:P - A) "/envelope/" INTO TARGET-URL
              ON OVERFLOW MOVE SPACES TO TARGET-URL
            END-STRING.
+       CHECK-IP-ALIAS.
+      *> libcurl treats some hexadecimal DNS labels as IPv4.
+           MOVE H TO I
+           PERFORM UNTIL I >= P
+               MOVE 0 TO J
+               IF IO-VALUE(I:2) = "0x" OR "0X"
+                   ADD 2 TO I
+                   IF I >= P OR IO-VALUE(I:1) = "."
+                       EXIT PARAGRAPH
+                   END-IF
+                   MOVE 1 TO J
+               END-IF
+               PERFORM UNTIL I >= P OR IO-VALUE(I:1) = "."
+                   EVALUATE IO-VALUE(I:1)
+                     WHEN "0" THRU "9" CONTINUE
+                     WHEN "a" THRU "f" WHEN "A" THRU "F"
+                       IF J = 0 EXIT PARAGRAPH END-IF
+                     WHEN OTHER EXIT PARAGRAPH
+                   END-EVALUATE
+                   ADD 1 TO I
+               END-PERFORM
+               ADD 1 TO I
+           END-PERFORM
+           MOVE 1 TO IS-IP.
        CAPTURE-EVENT.
            MOVE SENTRY-CODE TO V-CODE
            MOVE SENTRY-LEVEL TO V-LEVEL

@@ -42,6 +42,9 @@ for dsn in ([DSN.replace(KEY, x) for x in (KEY[:-1], KEY+'b', KEY.upper(), 'g'*3
     assert run([init, switch, init], dsn, CS_DSN2=DSN) == [Result(5), Result(0)], dsn
 labels = ','.join(f'A{i:063d}' for i in range(32))
 assert len(labels) == 2079
+for host in ['0x7f000001', '0x7f.0.0.1', '0X7F.0x0.0.0x1', '0177.0.0.1', '127.1']:
+    assert run([init], 'https://' + KEY + '@' + host + '/1') == [Result(5)]
+assert run([init], 'https://' + KEY + '@0xabc.example/1') == [Result(0)]
 for setting in ['A', labels]:
     assert run([init], COBSENTRY_ALLOWED_CODES=setting) == [Result(0)]
 for bad in ['A,A', 'A, B', 'A,', 'A ', 'A'*65, labels+'Z',
@@ -124,6 +127,9 @@ with listener(delay=0.4) as (dsn, seen):
 # TC-SENTRY-020, TC-SENTRY-021, TC-SENTRY-022, TC-SENTRY-023
 limits = 'X-Sentry-Rate-Limits'
 for headers, wait in [({}, 60000), ({'Retry-After': 'invalid'}, 60000),
+                      ({'Retry-After': '01 Jan 2020'}, 60000),
+                      ({'Retry-After': '01 Jan 2030'}, 60000),
+                      ({'Retry-After': 'Sun, 31 Feb 2030 00:00:00 GMT'}, 60000),
                       ({'Retry-After': '4'}, 4000), ({limits: '9:error'}, 60000),
                       ({limits: '0.:error:scope', 'Retry-After': '8'}, 8000),
                       ({limits: '0.0001:error:project'}, 1),
@@ -137,7 +143,9 @@ for headers, wait in [({}, 60000), ({'Retry-After': 'invalid'}, 60000),
 with listener(429, {'Retry-After': formatdate(time.time()+90, usegmt=True)}) as (dsn, seen):
     assert 87000 <= run([init, capture], dsn)[1].wait <= 90000
 for limit, wait in [('9:span:org, 1::org, 2.25:span;error:key, broken', 2250),
-                    ('0::key', 0), ('10:unknown:org', 0), ('X'*8192, 0), ('X'*8193, -1)]:
+                    (['1::'+'x'*4093, '2::'+'x'*4093], 2000),
+                    (['1::'+'x'*4093, '2::'+'x'*4094], -1),
+                    ('2 :default; error :project', 2000), ('0::key', 0), ('10:unknown:org', 0), ('X'*8192, 0), ('X'*8193, -1)]:
     with listener(200, {limits: limit}, interim=True) as (dsn, seen):
         rows = run([init, capture, capture], dsn)
         assert rows[1][:3] == (0, 200, max(wait, 0)), rows

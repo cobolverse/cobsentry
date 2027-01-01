@@ -16,16 +16,17 @@
        VALIDATE-INPUT.
            MOVE "N" TO V-ALLOWED
            IF V-LEVEL = SPACE OR "error" OR "warning"
-               IF V-CODE(1:1) >= "A" AND V-CODE(1:1) <= "Z"
+               MOVE V-CODE(1:1) TO GLYPH
+               IF GLYPH >= "A" AND GLYPH <= "Z"
                    MOVE "Y" TO V-ALLOWED
                    PERFORM CHECK-CODE
                END-IF
            END-IF
            PERFORM CHECK-CONTEXT.
        CHECK-CODE.
-           MOVE 1 TO K
-           PERFORM VARYING J FROM 2 BY 1 UNTIL J > 64
-               IF V-CODE(J:1) NOT = SPACE MOVE J TO K END-IF
+           MOVE 64 TO K
+           PERFORM UNTIL V-CODE(K:1) NOT = SPACE
+               SUBTRACT 1 FROM K
            END-PERFORM
            MOVE 1 TO J
            PERFORM UNTIL J >= K

@@ -13,6 +13,13 @@ def listener(status=200, headers=None, *, interim=False, delay=0, tls=None):
     seen = []
 
     class Capture(BaseHTTPRequestHandler):
+        def handle(self):
+            try:
+                super().handle()
+            except (BrokenPipeError, ConnectionResetError):
+                if not tls:
+                    raise
+
         def log_message(self, *args):
             pass
 
@@ -29,7 +36,8 @@ def listener(status=200, headers=None, *, interim=False, delay=0, tls=None):
                                      b'X-Sentry-Rate-Limits: 99::project\r\n\r\n')
                 self.send_response(status)
                 for name, value in (headers or {}).items():
-                    self.send_header(name, value)
+                    for field in value if isinstance(value, list) else [value]:
+                        self.send_header(name, field)
                 self.end_headers()
                 self.wfile.write(b'untrusted-diagnostic')
             except (BrokenPipeError, ConnectionResetError):
