@@ -43,7 +43,7 @@
        CHECK-CONTEXT.
            IF V-PARENT(1:3) NOT = "00-"
               OR V-PARENT(36:1) NOT = "-"
-              OR V-PARENT(53:3) NOT = "-00" AND "-01"
+              OR (V-PARENT(53:3) NOT = "-00" AND "-01")
               OR V-PARENT(4:32) = "00000000000000000000000000000000"
               OR V-PARENT(37:16) = "0000000000000000"
                MOVE "N" TO V-TRACE
