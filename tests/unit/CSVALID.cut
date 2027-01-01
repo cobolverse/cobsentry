@@ -1,0 +1,50 @@
+      *> SPDX-License-Identifier: MIT
+       TESTSUITE "Static labels and active trace context"
+       PROGRAM "../../src/lib/CSVALID.cbl"
+       BEFORE-EACH
+           INITIALIZE VALIDATION
+           MOVE "A" TO V-CODE
+       TESTCASE "TC-SENTRY-009 allow uppercase boundary alphabet"
+           MOVE "AZ_09-" TO V-CODE
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "Y"
+           EXPECT V-TRACE TO BE "N"
+       TESTCASE "TC-SENTRY-009 reject empty, embedded gaps and digits"
+           MOVE SPACES TO V-CODE
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "N"
+           MOVE "1INVALID" TO V-CODE
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "N"
+           MOVE "A B" TO V-CODE
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "N"
+           MOVE ALL "A" TO V-CODE
+           MOVE "!" TO V-CODE(64:1)
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "N"
+       TESTCASE "TC-SENTRY-010 restrict severity"
+           MOVE "info" TO V-LEVEL
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "N"
+           MOVE "warning" TO V-LEVEL
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "Y"
+           MOVE "error" TO V-LEVEL
+           PERFORM VALIDATE-INPUT
+           EXPECT V-ALLOWED TO BE "Y"
+       TESTCASE "TC-SENTRY-011 active correlation"
+           MOVE "00-0123456789abcdef0123456789abcdef-0000000000000001-01"
+             TO V-PARENT
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "Y"
+           MOVE "00" TO V-PARENT(54:2)
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "Y"
+           MOVE "02" TO V-PARENT(54:2)
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "N"
+           MOVE "00" TO V-PARENT(54:2)
+           MOVE "G" TO V-PARENT(4:1)
+           PERFORM VALIDATE-INPUT
+           EXPECT V-TRACE TO BE "N"
