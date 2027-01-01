@@ -121,3 +121,11 @@ update-cutlass: ## re-vendor cutlass at its newest commit
 
 clean: ## remove build output
 	rm -rf build
+
+build/faults.o: tests/integration/faults.c
+	@mkdir -p build
+	$(CC) -Wall -Wextra -Werror -std=c11 -c -o $@ $<
+
+build/faultdrive: tests/integration/SDKDRIVE.cbl build/faults.o $(SDK)
+	$(COBC) -x $(FLAGS) -Q '-Wl,--wrap=CSPOST,--wrap=CSCLOCK,--wrap=getrandom' \
+	  -o $@ $^ -lcurl

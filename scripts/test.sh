@@ -11,12 +11,10 @@
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 
-COBC=${COBC:-cobc}
-COBFLAGS=${COBFLAGS:--Wall -Werror}
 # Tests build with runtime checks: an out-of-range subscript or reference
 # modification stops the program instead of reading a neighbour's bytes.
 TEST_COBFLAGS=${TEST_COBFLAGS:--debug}
-export COB_CFLAGS=${COB_CFLAGS:--pipe}
+export COB_CFLAGS=${COB_CFLAGS:--pipe -std=gnu17}
 OUT=build/test-results
 mkdir -p "$OUT" build/bin
 suites=("$@")
@@ -32,7 +30,7 @@ record() { # suite passed failed seconds
 
 run_unit() {
   local start=$SECONDS log=$OUT/unit.log
-  python3 third_party/cutlass/cutlass.py tests/unit -I src/copy \
+  timeout 15s python3 third_party/cutlass/cutlass.py tests/unit -I src/copy \
     --cobc-flags="$TEST_COBFLAGS" --junit "$OUT/unit.xml" 2>&1 \
     | grep -v -e _FORTIFY_SOURCE -e 'previous definition' | tee "$log"
   local summary passed failed errors
@@ -48,50 +46,17 @@ run_unit() {
   record unit "$passed" $((failed + errors)) $((SECONDS - start))
 }
 
-run_property() {
-  local start=$SECONDS
-  # shellcheck disable=SC2086 # COBFLAGS is a list of flags
-  if $COBC -x $COBFLAGS $TEST_COBFLAGS -I src/copy -o build/bin/luhnprop \
-       tests/property/LUHNPROP.cbl src/lib/LUHNCHK.cbl; then
-    if ./build/bin/luhnprop; then
-      record property 1 0 $((SECONDS - start))
-    else
-      record property 0 1 $((SECONDS - start))
-    fi
+run_host() {
+  local start=$SECONDS suite=$1 file=$2
+  if make --no-print-directory -s build build/sdkdrive build/faultdrive && \
+      PYTHONPATH=tests/integration python3 "$file"; then
+    record "$suite" 1 0 $((SECONDS - start))
   else
-    echo "property: does not compile"
-    record property 0 1 $((SECONDS - start))
+    record "$suite" 0 1 $((SECONDS - start))
   fi
 }
-
-# Each golden test runs in its own empty directory, so a program that
-# writes files can't pass by accident because of a previous run.
-run_golden() {
-  local start=$SECONDS passed=0 failed=0 root=$PWD
-  if ! make --no-print-directory -s build; then
-    record golden 0 1 0
-    return
-  fi
-  for input in tests/golden/*.in; do
-    local name want_rc=0 got_rc dir
-    name=$(basename "${input%.in}")
-    [ -f "tests/golden/$name.rc" ] && want_rc=$(cat "tests/golden/$name.rc")
-    dir=$root/build/golden/$name
-    mkdir -p "$dir"
-    (cd "$dir" && "$root/build/cardchk" < "$root/$input" > out.txt 2> err.txt)
-    got_rc=$?
-    if diff -u "tests/golden/$name.out" "$dir/out.txt" > "$dir/diff.txt" \
-        && [ "$got_rc" = "$want_rc" ]; then
-      passed=$((passed + 1))
-      echo "  PASS  golden $name"
-    else
-      failed=$((failed + 1))
-      echo "  FAIL  golden $name (exit $got_rc, want $want_rc)"
-      sed 's/^/        /' "$dir/diff.txt"
-    fi
-  done
-  record golden "$passed" "$failed" $((SECONDS - start))
-}
+run_property() { run_host property tests/property/model.py; }
+run_golden() { run_host golden tests/golden/sessions.py; }
 
 for s in "${suites[@]}"; do
   case $s in
