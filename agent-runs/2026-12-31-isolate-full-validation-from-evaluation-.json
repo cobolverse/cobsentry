@@ -1,0 +1,121 @@
+{
+  "schema": "agent-run/1",
+  "agent": {
+    "name": "Codex",
+    "model": "GPT-6",
+    "role": "developer"
+  },
+  "task": {
+    "summary": "Isolate full validation from evaluation workers"
+  },
+  "started_from": "811428a28f60145931732470867fa243cb59d730",
+  "head_at_report": "1f7f69bccc5a118a57a322aa0b04abce18cd45f5",
+  "files_modified": [
+    "CHANGELOG.md",
+    "scripts/validate.sh",
+    "tools/tests/test_validate.py"
+  ],
+  "commands": [],
+  "commands_source": "none",
+  "checks": {
+    "validate": {
+      "steps": [
+        {
+          "step": "format-check",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "lint",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-architecture",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-specs",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-standard",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-tools",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "build",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "test",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "mutation",
+          "ok": true,
+          "seconds": 29
+        },
+        {
+          "step": "eval-selfcheck",
+          "ok": true,
+          "seconds": 80
+        }
+      ],
+      "ok": true
+    },
+    "tests": {
+      "suites": [
+        {
+          "suite": "unit",
+          "passed": 13,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "property",
+          "passed": 1,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "golden",
+          "passed": 2,
+          "failed": 0,
+          "seconds": 0
+        }
+      ]
+    },
+    "mutation": {
+      "score": 0.9891,
+      "min_score": 0.95,
+      "counts": {
+        "killed": 91,
+        "survived": 1,
+        "stillborn": 9,
+        "equivalent": 2
+      }
+    }
+  },
+  "permissions": [],
+  "approvals": [
+    {
+      "by": "requester",
+      "for": "validation script fix and protected regression test in conversation"
+    }
+  ],
+  "limitations": [
+    "Local Linux checks only",
+    "maintainer label still required"
+  ],
+  "written_at": "2026-12-31T01:16:35Z"
+}
