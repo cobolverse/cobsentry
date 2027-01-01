@@ -1,7 +1,7 @@
 ---
 id: sentry-sdk
 title: Send a bounded COBOL error event to a Sentry envelope endpoint
-status: approved
+status: implemented
 owner: "@iladin"
 approved_by: "@iladin"
 interfaces: [COBSENTRY, cobsentry-example]

@@ -51,19 +51,34 @@ architecture:
     - name: lib
       path: src/lib
       kind: subprogram
-      description: Business logic, called with a copybook record. No I/O.
+      description: Static code, severity and active context validation. No I/O.
       depends_on: [copybooks]
       forbidden_statements: [DISPLAY, ACCEPT, OPEN, READ, WRITE, "STOP RUN"]
+    - name: native
+      path: adapters/linux
+      kind: tool
+      description: OS and libcurl bindings.
+      depends_on: []
+    - name: platform
+      path: src/platform
+      kind: subprogram
+      description: COBOL I/O boundary.
+      depends_on: [copybooks, native]
+    - name: sdk
+      path: src/sdk
+      kind: subprogram
+      description: Session policy, envelope encoding and quota decisions.
+      depends_on: [copybooks, lib, platform]
     - name: app
       path: src/app
       kind: main
-      description: The command-line program. Reads stdin, writes stdout.
-      depends_on: [lib, copybooks]
+      description: One explicit symbolic error.
+      depends_on: [sdk, copybooks]
     - name: tests
       path: tests
       kind: test
       description: Unit (cutlass), property and golden tests.
-      depends_on: [lib, app, copybooks]
+      depends_on: [lib, app, sdk, platform, native, copybooks]
 
   constraints:
     - rule: no_dependency
@@ -76,26 +91,26 @@ architecture:
       reason: Copybooks are leaves; a COPY inside a COPY hides layout changes.
     - rule: no_cycles
     - rule: no_go_to
-      in: [lib, app]
+      in: [lib, app, sdk, platform]
       reason: Structured code only, so paragraphs can be tested alone.
 
   entry_points:
-    - program: CARDCHK
+    - program: SENTRYDEMO
       component: app
-      binary: build/cardchk
+      binary: build/cobsentry-example
 
 # Public interfaces. Changing a stable one is a breaking change: it needs a
 # spec in specs/proposed/, the owners' approval and a major version bump.
 interfaces:
-  - name: LUHNCHK
+  - name: COBSENTRY
     kind: call
-    record: src/copy/LUHNREC.cpy
-    spec: specs/implemented/luhn-check/SPEC.md
-    stability: stable
-  - name: cardchk
+    record: src/copy/SENTRYREC.cpy
+    spec: specs/implemented/sentry-sdk/SPEC.md
+    stability: experimental
+  - name: cobsentry-example
     kind: cli
-    spec: specs/implemented/cardchk-cli/SPEC.md
-    stability: stable
+    spec: specs/implemented/sentry-sdk/SPEC.md
+    stability: experimental
 
 quality:
   warnings_are_errors: true      # cobc -Wall -Werror

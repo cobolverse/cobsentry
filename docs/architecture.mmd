@@ -3,12 +3,23 @@
 graph TD
     copybooks["copybooks<br/><small>src/copy</small>"]
     lib["lib<br/><small>src/lib</small>"]
+    native["native<br/><small>adapters/linux</small>"]
+    platform["platform<br/><small>src/platform</small>"]
+    sdk["sdk<br/><small>src/sdk</small>"]
     app["app<br/><small>src/app</small>"]
     tests["tests<br/><small>tests</small>"]
     lib --> copybooks
-    app --> lib
+    platform --> copybooks
+    platform --> native
+    sdk --> copybooks
+    sdk --> lib
+    sdk --> platform
+    app --> sdk
     app --> copybooks
     tests --> lib
     tests --> app
+    tests --> sdk
+    tests --> platform
+    tests --> native
     tests --> copybooks
     lib -. forbidden .-x app

@@ -9,7 +9,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 check_only=${1:-}
 
-APT_PACKAGES=(gnucobol3 python3 python3-yaml python3-jsonschema make git shellcheck)
+APT_PACKAGES=(gnucobol3 libcurl4-openssl-dev python3 python3-yaml python3-jsonschema make git shellcheck)
 missing=()
 
 need() { # command package
@@ -23,6 +23,10 @@ need() { # command package
 
 echo "Toolchain (project.yaml: toolchain):"
 need cobc gnucobol3
+need cc build-essential
+if ! echo "#include <curl/curl.h>" | cc -E - >/dev/null 2>&1; then
+  missing+=(libcurl4-openssl-dev)
+fi
 need python3 python3
 need make make
 need git git
