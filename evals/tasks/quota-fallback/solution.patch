@@ -1,0 +1,11 @@
+--- a/src/sdk/COBSENTRY.cbl
++++ b/src/sdk/COBSENTRY.cbl
+@@ -354,7 +354,7 @@
+                IF IO-RETRY IS NUMERIC
+                    MOVE IO-RETRY TO LONGEST
+                ELSE
+-                   MOVE 6000 TO LONGEST
++                   MOVE 60000 TO LONGEST
+                END-IF
+            END-IF
+            IF LONGEST = ZERO EXIT PARAGRAPH END-IF
