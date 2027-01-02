@@ -1,0 +1,96 @@
+{
+  "schema": "agent-run/1",
+  "agent": {
+    "name": "Codex",
+    "model": "GPT-6",
+    "role": "developer"
+  },
+  "task": {
+    "summary": "Propose Cobsentry SDK event contract"
+  },
+  "started_from": "f7460986e4970bb2df2122e43d705a85601d8b9e",
+  "head_at_report": "4a403b5e2a5c92faa9707a7e623bd785fccff722",
+  "files_modified": [
+    "README.md",
+    "specs/proposed/sentry-sdk/DESIGN.md",
+    "specs/proposed/sentry-sdk/IMPLEMENTATION.md",
+    "specs/proposed/sentry-sdk/SPEC.md",
+    "specs/proposed/sentry-sdk/TEST-CASES.md"
+  ],
+  "commands": [],
+  "commands_source": "none",
+  "checks": {
+    "validate": {
+      "steps": [
+        {
+          "step": "format-check",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "lint",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-architecture",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-specs",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-standard",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-tools",
+          "ok": true,
+          "seconds": 2
+        },
+        {
+          "step": "build",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "test",
+          "ok": true,
+          "seconds": 1
+        }
+      ],
+      "ok": true
+    },
+    "tests": {
+      "suites": [
+        {
+          "suite": "unit",
+          "passed": 13,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "property",
+          "passed": 1,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "golden",
+          "passed": 2,
+          "failed": 0,
+          "seconds": 1
+        }
+      ]
+    },
+    "mutation": null
+  },
+  "permissions": [],
+  "approvals": [],
+  "limitations": [],
+  "written_at": "2027-01-01T15:12:44Z"
+}
