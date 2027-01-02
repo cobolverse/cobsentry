@@ -1,7 +1,3 @@
 # All paths use the default rules.
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "Public synthetic loopback project key in pinned interoperability fixture"
-fingerprints = ["5d00196cd5c7bb2c726038f3bc99a344126bdeb8:tests/interop/verify.py:generic-api-key:23"]
