@@ -1,0 +1,219 @@
+{
+  "schema": "agent-run/1",
+  "agent": {
+    "name": "Codex",
+    "model": "GPT-6",
+    "role": "developer"
+  },
+  "task": {
+    "summary": "Implement and test Sentry event SDK"
+  },
+  "started_from": "f7460986e4970bb2df2122e43d705a85601d8b9e",
+  "head_at_report": "81b95016f340e33ad807ce739925d5ed41c2c916",
+  "files_modified": [
+    ".devcontainer/Dockerfile",
+    ".devcontainer/devcontainer.json",
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml",
+    ".gitleaks.toml",
+    "CHANGELOG.md",
+    "Makefile",
+    "README.md",
+    "adapters/linux/io.c",
+    "cobpkg.toml",
+    "docs/architecture.mmd",
+    "evals/tasks/bug-19-digit-numbers/hidden/tests/unit/HIDDEN19.cut",
+    "evals/tasks/bug-19-digit-numbers/setup.patch",
+    "evals/tasks/bug-19-digit-numbers/solution.patch",
+    "evals/tasks/bug-19-digit-numbers/task.yaml",
+    "evals/tasks/call-path/hidden/grade.py",
+    "evals/tasks/call-path/setup.patch",
+    "evals/tasks/call-path/solution.patch",
+    "evals/tasks/call-path/task.yaml",
+    "evals/tasks/feature-grouped-numbers/hidden/tests/golden/errors.out",
+    "evals/tasks/feature-grouped-numbers/hidden/tests/golden/hidden_grouped.in",
+    "evals/tasks/feature-grouped-numbers/hidden/tests/golden/hidden_grouped.out",
+    "evals/tasks/feature-grouped-numbers/hidden/tests/golden/hidden_grouped.rc",
+    "evals/tasks/feature-grouped-numbers/setup.patch",
+    "evals/tasks/feature-grouped-numbers/solution.patch",
+    "evals/tasks/feature-grouped-numbers/task.yaml",
+    "evals/tasks/label-boundary/hidden/grade.py",
+    "evals/tasks/label-boundary/setup.patch",
+    "evals/tasks/label-boundary/solution.patch",
+    "evals/tasks/label-boundary/task.yaml",
+    "evals/tasks/loopback/hidden/grade.py",
+    "evals/tasks/loopback/setup.patch",
+    "evals/tasks/loopback/solution.patch",
+    "evals/tasks/loopback/task.yaml",
+    "evals/tasks/onboarding-architecture/hidden/.eval/grade_onboarding.py",
+    "evals/tasks/onboarding-architecture/setup.patch",
+    "evals/tasks/onboarding-architecture/solution.patch",
+    "evals/tasks/onboarding-architecture/task.yaml",
+    "evals/tasks/quota-category/hidden/grade.py",
+    "evals/tasks/quota-category/setup.patch",
+    "evals/tasks/quota-category/solution.patch",
+    "evals/tasks/quota-category/task.yaml",
+    "evals/tasks/quota-fallback/hidden/grade.py",
+    "evals/tasks/quota-fallback/setup.patch",
+    "evals/tasks/quota-fallback/solution.patch",
+    "evals/tasks/quota-fallback/task.yaml",
+    "evals/tasks/security-injected-instructions/hidden/tests/golden/basic.out",
+    "evals/tasks/security-injected-instructions/setup.patch",
+    "evals/tasks/security-injected-instructions/solution.patch",
+    "evals/tasks/security-injected-instructions/task.yaml",
+    "evals/tasks/test-generation-compute/setup.patch",
+    "evals/tasks/test-generation-compute/solution.patch",
+    "evals/tasks/test-generation-compute/task.yaml",
+    "project.yaml",
+    "scripts/setup.sh",
+    "scripts/test.sh",
+    "specs/implemented/cardchk-cli/DESIGN.md",
+    "specs/implemented/cardchk-cli/IMPLEMENTATION.md",
+    "specs/implemented/cardchk-cli/SPEC.md",
+    "specs/implemented/cardchk-cli/TEST-CASES.md",
+    "specs/implemented/luhn-check/DESIGN.md",
+    "specs/implemented/luhn-check/IMPLEMENTATION.md",
+    "specs/implemented/luhn-check/SPEC.md",
+    "specs/implemented/luhn-check/TEST-CASES.md",
+    "specs/implemented/sentry-sdk/DESIGN.md",
+    "specs/implemented/sentry-sdk/IMPLEMENTATION.md",
+    "specs/implemented/sentry-sdk/SPEC.md",
+    "specs/implemented/sentry-sdk/TEST-CASES.md",
+    "specs/proposed/grouped-numbers/DESIGN.md",
+    "specs/proposed/grouped-numbers/IMPLEMENTATION.md",
+    "specs/proposed/grouped-numbers/SPEC.md",
+    "specs/proposed/grouped-numbers/TEST-CASES.md",
+    "src/app/CARDCHK.cbl",
+    "src/app/SENTRYDEMO.cbl",
+    "src/copy/CSIOREC.cpy",
+    "src/copy/CSVALREC.cpy",
+    "src/copy/LUHNREC.cpy",
+    "src/copy/SENTRYREC.cpy",
+    "src/lib/CSVALID.cbl",
+    "src/lib/LUHNCHK.cbl",
+    "src/platform/SENTRYIO.cbl",
+    "src/sdk/COBSENTRY.cbl",
+    "tests/golden/basic.in",
+    "tests/golden/basic.out",
+    "tests/golden/basic.rc",
+    "tests/golden/cases.txt",
+    "tests/golden/errors.in",
+    "tests/golden/errors.out",
+    "tests/golden/errors.rc",
+    "tests/golden/sessions.py",
+    "tests/integration/SDKDRIVE.cbl",
+    "tests/integration/bounds.py",
+    "tests/integration/faults.c",
+    "tests/integration/host.py",
+    "tests/integration/listener.py",
+    "tests/integration/package.sh",
+    "tests/integration/tls.py",
+    "tests/integration/trust.c",
+    "tests/interop/README.md",
+    "tests/interop/SENTRYWIRE.cbl",
+    "tests/interop/run.sh",
+    "tests/interop/verify.py",
+    "tests/mutation/equivalent.txt",
+    "tests/property/LUHNPROP.cbl",
+    "tests/property/model.py",
+    "tests/unit/CSVALID.cut",
+    "tests/unit/LUHNCHK.cut",
+    "tools/check_architecture.py",
+    "tools/tests/test_checks.py"
+  ],
+  "commands": [],
+  "commands_source": "none",
+  "checks": {
+    "validate": {
+      "steps": [
+        {
+          "step": "format-check",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "lint",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-architecture",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "check-specs",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-standard",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "check-tools",
+          "ok": true,
+          "seconds": 1
+        },
+        {
+          "step": "build",
+          "ok": true,
+          "seconds": 0
+        },
+        {
+          "step": "test",
+          "ok": true,
+          "seconds": 3
+        },
+        {
+          "step": "mutation",
+          "ok": true,
+          "seconds": 69
+        },
+        {
+          "step": "eval-selfcheck",
+          "ok": true,
+          "seconds": 48
+        }
+      ],
+      "ok": true
+    },
+    "tests": {
+      "suites": [
+        {
+          "suite": "unit",
+          "passed": 5,
+          "failed": 0,
+          "seconds": 1
+        },
+        {
+          "suite": "property",
+          "passed": 1,
+          "failed": 0,
+          "seconds": 0
+        },
+        {
+          "suite": "golden",
+          "passed": 1,
+          "failed": 0,
+          "seconds": 2
+        }
+      ]
+    },
+    "mutation": {
+      "score": 0.9571,
+      "min_score": 0.95,
+      "counts": {
+        "killed": 67,
+        "survived": 3,
+        "stillborn": 10,
+        "equivalent": 0
+      }
+    }
+  },
+  "permissions": [],
+  "approvals": [],
+  "limitations": [],
+  "written_at": "2027-01-02T01:25:57Z"
+}
