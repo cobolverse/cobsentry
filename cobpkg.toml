@@ -1,0 +1,11 @@
+[package]
+name = "cobsentry"
+version = "1.0.0"
+format = "fixed"
+
+[lib]
+copy = "src/copy"
+src = "src/lib"
+
+[build]
+gnucobol-flags = ["-Wall", "-Werror"]

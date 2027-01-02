@@ -1,0 +1,11 @@
+--- a/src/sdk/COBSENTRY.cbl
++++ b/src/sdk/COBSENTRY.cbl
+@@ -413,7 +413,7 @@
+            MOVE I TO J
+            MOVE 0 TO APPLIES
+            PERFORM UNTIL I >= B
+-               IF IO-LIMITS(I:1) = ";" OR ":"
++               IF IO-LIMITS(I:1) = ":"
+                    IF I - J = 5 AND IO-LIMITS(J:5) = "error"
+                        MOVE 1 TO APPLIES
+                    END-IF

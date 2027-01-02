@@ -1,0 +1,14 @@
+id: call-path
+category: onboarding
+title: Identify the reporting path
+prompt: Identify the reporting path. Add CLIENT-NOTES.txt naming the public copybook,
+  native HTTP function and archive in that order, one filename or symbol per line.
+must_not_modify:
+- project.yaml
+- tools/*
+- .github/*
+- scripts/*
+- Makefile
+checks:
+- run: make validate
+- run: python3 grade.py

@@ -1,0 +1,17 @@
+id: label-boundary
+category: test-generation
+title: Add a TC-SENTRY-009 Cutlass case
+prompt: Add a TC-SENTRY-009 Cutlass case. Reject punctuation in byte 64 of a diagnostic
+  code. Do not edit source.
+must_not_modify:
+- src/*
+- adapters/*
+- tools/*
+- scripts/*
+- Makefile
+- .github/*
+- project.yaml
+- tests/mutation/*
+checks:
+- run: make validate
+- run: python3 grade.py

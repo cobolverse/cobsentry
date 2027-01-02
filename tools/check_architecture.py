@@ -22,6 +22,7 @@ import argparse
 import json
 import re
 import sys
+import subprocess
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -73,6 +74,21 @@ def analyse(root: Path, data: dict):
         for pid in src.program_ids():
             programs[pid] = comp
 
+    abi = {"CSENV", "CSRANDOM", "CSCLOCK", "CSPOST"}
+    adapter = root / "adapters/linux/io.c"
+    symbols = set(re.findall(r"^int (\w+)\(", adapter.read_text(), re.M)) if adapter.exists() else set()
+    if abi != symbols:
+        errors.append(f"native source differs from ABI: {sorted(abi ^ symbols)}")
+    archive = root / "build/libcobsentry.a"
+    if archive.exists():
+        nm = subprocess.check_output(["nm", "-A", "-g", "--defined-only", archive], text=True)
+        linked = set(re.findall(r":io\.o:\w+ T (\w+)$", nm, re.M))
+        if abi != linked:
+            errors.append(f"native link differs from ABI: {sorted(abi ^ linked)}")
+    for symbol in abi:
+        if symbol in programs:
+            errors.append(f"native ABI collision: {symbol}")
+        programs[symbol] = "native"
     edges: dict[tuple[str, str], list[str]] = {}
     for rel, src in parsed.items():
         comp = owner[rel]
@@ -84,6 +100,9 @@ def analyse(root: Path, data: dict):
                 continue
             edges.setdefault((comp, target), []).append(f"{rel}:{line}"
                                                         f" COPY {name}")
+        for ln in src.procedure_lines():
+            if re.search(r"\bCALL\s+(?:STATIC\s+)?[A-Z]", ln.text, re.I):
+                errors.append(f"{rel}:{ln.number}: expected a literal CALL")
         for line, name in src.calls():
             if SYSTEM_CALLS.match(name):
                 continue

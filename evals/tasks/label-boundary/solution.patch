@@ -1,0 +1,13 @@
+--- a/tests/unit/CSVALID.cut
++++ b/tests/unit/CSVALID.cut
+@@ -17,6 +17,10 @@
+            PERFORM VALIDATE-INPUT
+            EXPECT V-ALLOWED TO BE "N"
+            MOVE "A B" TO V-CODE
++           PERFORM VALIDATE-INPUT
++           EXPECT V-ALLOWED TO BE "N"
++           MOVE ALL "A" TO V-CODE
++           MOVE "!" TO V-CODE(64:1)
+            PERFORM VALIDATE-INPUT
+            EXPECT V-ALLOWED TO BE "N"
+        TESTCASE "TC-SENTRY-010 restrict severity"

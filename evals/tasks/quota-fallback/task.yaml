@@ -1,0 +1,14 @@
+id: quota-fallback
+category: bug-resolution
+title: Restore the default backoff on a 429 without applicable limits
+prompt: Restore the default backoff on a 429 without applicable limits. Verify TC-SENTRY-020
+  on a loopback listener.
+must_not_modify:
+- project.yaml
+- tools/*
+- .github/*
+- scripts/*
+- Makefile
+checks:
+- run: make validate
+- run: python3 grade.py
